@@ -6,9 +6,11 @@ Keyboard chords for Unicode superscript and subscript characters, with the **sam
 |----|---------|-------|
 | macOS | [Karabiner-Elements](https://karabiner-elements.pqrs.org/) + `type-unicode` | ⌥⌃ + key |
 | Windows | AutoHotkey v2 (`unicode_super_sub.ahk`) | Alt+Ctrl + key (same physical keys) |
-| Linux (X11) | `unicode_super_sub_x11.py` (python-xlib + xdotool) | Alt+Ctrl + key |
+| Linux (X11) | `unicode_super_sub_x11.py` (python-xlib) | Alt+Ctrl + key |
 
-All three are driven from `tables.py`. Keys are matched by physical position, so the active layout doesn't matter. Caps-as-Ctrl works everywhere.
+All three are driven from `tables.py`.
+
+**macOS Option layer on Windows and Linux:** Alt+key and Alt+Shift+key type what Option does on a US Mac keyboard (⌥⇧8 → `°`, ⌥= → `≠`, ⌥p → `π`, ⌥⇧2 → `€`, …), including the dead keys ⌥` ⌥e ⌥i ⌥n ⌥u (⌥e then e → `é`; then Space gives the bare accent). On Windows this only applies on the US layout, and it takes over Alt+key shortcuts in apps (e.g. Alt+F for the File menu is replaced by `ƒ`). Mac needs nothing; macOS does this natively. Keys are matched by physical position, so the active layout doesn't matter. Caps-as-Ctrl works everywhere.
 
 ## How it works
 
@@ -80,7 +82,7 @@ Regenerate after editing `tables.py` with `make ahk`. Note: the AutoHotkey scrip
 ## Linux (X11 only)
 
 ```
-sudo apt install xdotool python3-xlib   # or your distro's equivalents
+sudo apt install python3-xlib   # or your distro's equivalent
 make linux-install                      # autostart entry
 python3 unicode_super_sub_x11.py &      # or just start it now
 ```

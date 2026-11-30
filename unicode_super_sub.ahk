@@ -286,7 +286,220 @@ rules := [
     [12, 7, "sc009", 0, 0, 0x215E, 0, 0],
     [12, 1, "sc00A", 0, 0, 0x2151, 0, 0],
     [12, 1, "sc00B", 0, 0, 0x2152, 0, 0],
+    [20, -1, "sc01E", 1, 0, 0xC0, 0, 0],
+    [20, -1, "sc012", 1, 0, 0xC8, 0, 0],
+    [20, -1, "sc017", 1, 0, 0xCC, 0, 0],
+    [20, -1, "sc031", 1, 0, 0x1F8, 0, 0],
+    [20, -1, "sc018", 1, 0, 0xD2, 0, 0],
+    [20, -1, "sc016", 1, 0, 0xD9, 0, 0],
+    [20, -1, "sc011", 1, 0, 0x1E80, 0, 0],
+    [20, -1, "sc015", 1, 0, 0x1EF2, 0, 0],
+    [20, -1, "sc01E", 0, 0, 0xE0, 0, 0],
+    [20, -1, "sc012", 0, 0, 0xE8, 0, 0],
+    [20, -1, "sc017", 0, 0, 0xEC, 0, 0],
+    [20, -1, "sc031", 0, 0, 0x1F9, 0, 0],
+    [20, -1, "sc018", 0, 0, 0xF2, 0, 0],
+    [20, -1, "sc016", 0, 0, 0xF9, 0, 0],
+    [20, -1, "sc011", 0, 0, 0x1E81, 0, 0],
+    [20, -1, "sc015", 0, 0, 0x1EF3, 0, 0],
+    [20, -1, "sc039", 0, 0, 0x60, 0, 0],
+    [21, -1, "sc01E", 1, 0, 0xC1, 0, 0],
+    [21, -1, "sc02E", 1, 0, 0x106, 0, 0],
+    [21, -1, "sc012", 1, 0, 0xC9, 0, 0],
+    [21, -1, "sc022", 1, 0, 0x1F4, 0, 0],
+    [21, -1, "sc017", 1, 0, 0xCD, 0, 0],
+    [21, -1, "sc025", 1, 0, 0x1E30, 0, 0],
+    [21, -1, "sc026", 1, 0, 0x139, 0, 0],
+    [21, -1, "sc032", 1, 0, 0x1E3E, 0, 0],
+    [21, -1, "sc031", 1, 0, 0x143, 0, 0],
+    [21, -1, "sc018", 1, 0, 0xD3, 0, 0],
+    [21, -1, "sc019", 1, 0, 0x1E54, 0, 0],
+    [21, -1, "sc013", 1, 0, 0x154, 0, 0],
+    [21, -1, "sc01F", 1, 0, 0x15A, 0, 0],
+    [21, -1, "sc016", 1, 0, 0xDA, 0, 0],
+    [21, -1, "sc011", 1, 0, 0x1E82, 0, 0],
+    [21, -1, "sc015", 1, 0, 0xDD, 0, 0],
+    [21, -1, "sc02C", 1, 0, 0x179, 0, 0],
+    [21, -1, "sc01E", 0, 0, 0xE1, 0, 0],
+    [21, -1, "sc02E", 0, 0, 0x107, 0, 0],
+    [21, -1, "sc012", 0, 0, 0xE9, 0, 0],
+    [21, -1, "sc022", 0, 0, 0x1F5, 0, 0],
+    [21, -1, "sc017", 0, 0, 0xED, 0, 0],
+    [21, -1, "sc025", 0, 0, 0x1E31, 0, 0],
+    [21, -1, "sc026", 0, 0, 0x13A, 0, 0],
+    [21, -1, "sc032", 0, 0, 0x1E3F, 0, 0],
+    [21, -1, "sc031", 0, 0, 0x144, 0, 0],
+    [21, -1, "sc018", 0, 0, 0xF3, 0, 0],
+    [21, -1, "sc019", 0, 0, 0x1E55, 0, 0],
+    [21, -1, "sc013", 0, 0, 0x155, 0, 0],
+    [21, -1, "sc01F", 0, 0, 0x15B, 0, 0],
+    [21, -1, "sc016", 0, 0, 0xFA, 0, 0],
+    [21, -1, "sc011", 0, 0, 0x1E83, 0, 0],
+    [21, -1, "sc015", 0, 0, 0xFD, 0, 0],
+    [21, -1, "sc02C", 0, 0, 0x17A, 0, 0],
+    [21, -1, "sc039", 0, 0, 0xB4, 0, 0],
+    [22, -1, "sc01E", 1, 0, 0xC2, 0, 0],
+    [22, -1, "sc02E", 1, 0, 0x108, 0, 0],
+    [22, -1, "sc012", 1, 0, 0xCA, 0, 0],
+    [22, -1, "sc022", 1, 0, 0x11C, 0, 0],
+    [22, -1, "sc023", 1, 0, 0x124, 0, 0],
+    [22, -1, "sc017", 1, 0, 0xCE, 0, 0],
+    [22, -1, "sc024", 1, 0, 0x134, 0, 0],
+    [22, -1, "sc018", 1, 0, 0xD4, 0, 0],
+    [22, -1, "sc01F", 1, 0, 0x15C, 0, 0],
+    [22, -1, "sc016", 1, 0, 0xDB, 0, 0],
+    [22, -1, "sc011", 1, 0, 0x174, 0, 0],
+    [22, -1, "sc015", 1, 0, 0x176, 0, 0],
+    [22, -1, "sc02C", 1, 0, 0x1E90, 0, 0],
+    [22, -1, "sc01E", 0, 0, 0xE2, 0, 0],
+    [22, -1, "sc02E", 0, 0, 0x109, 0, 0],
+    [22, -1, "sc012", 0, 0, 0xEA, 0, 0],
+    [22, -1, "sc022", 0, 0, 0x11D, 0, 0],
+    [22, -1, "sc023", 0, 0, 0x125, 0, 0],
+    [22, -1, "sc017", 0, 0, 0xEE, 0, 0],
+    [22, -1, "sc024", 0, 0, 0x135, 0, 0],
+    [22, -1, "sc018", 0, 0, 0xF4, 0, 0],
+    [22, -1, "sc01F", 0, 0, 0x15D, 0, 0],
+    [22, -1, "sc016", 0, 0, 0xFB, 0, 0],
+    [22, -1, "sc011", 0, 0, 0x175, 0, 0],
+    [22, -1, "sc015", 0, 0, 0x177, 0, 0],
+    [22, -1, "sc02C", 0, 0, 0x1E91, 0, 0],
+    [22, -1, "sc039", 0, 0, 0x2C6, 0, 0],
+    [23, -1, "sc01E", 1, 0, 0xC3, 0, 0],
+    [23, -1, "sc012", 1, 0, 0x1EBC, 0, 0],
+    [23, -1, "sc017", 1, 0, 0x128, 0, 0],
+    [23, -1, "sc031", 1, 0, 0xD1, 0, 0],
+    [23, -1, "sc018", 1, 0, 0xD5, 0, 0],
+    [23, -1, "sc016", 1, 0, 0x168, 0, 0],
+    [23, -1, "sc02F", 1, 0, 0x1E7C, 0, 0],
+    [23, -1, "sc015", 1, 0, 0x1EF8, 0, 0],
+    [23, -1, "sc01E", 0, 0, 0xE3, 0, 0],
+    [23, -1, "sc012", 0, 0, 0x1EBD, 0, 0],
+    [23, -1, "sc017", 0, 0, 0x129, 0, 0],
+    [23, -1, "sc031", 0, 0, 0xF1, 0, 0],
+    [23, -1, "sc018", 0, 0, 0xF5, 0, 0],
+    [23, -1, "sc016", 0, 0, 0x169, 0, 0],
+    [23, -1, "sc02F", 0, 0, 0x1E7D, 0, 0],
+    [23, -1, "sc015", 0, 0, 0x1EF9, 0, 0],
+    [23, -1, "sc039", 0, 0, 0x2DC, 0, 0],
+    [24, -1, "sc01E", 1, 0, 0xC4, 0, 0],
+    [24, -1, "sc012", 1, 0, 0xCB, 0, 0],
+    [24, -1, "sc023", 1, 0, 0x1E26, 0, 0],
+    [24, -1, "sc017", 1, 0, 0xCF, 0, 0],
+    [24, -1, "sc018", 1, 0, 0xD6, 0, 0],
+    [24, -1, "sc016", 1, 0, 0xDC, 0, 0],
+    [24, -1, "sc011", 1, 0, 0x1E84, 0, 0],
+    [24, -1, "sc02D", 1, 0, 0x1E8C, 0, 0],
+    [24, -1, "sc015", 1, 0, 0x178, 0, 0],
+    [24, -1, "sc01E", 0, 0, 0xE4, 0, 0],
+    [24, -1, "sc012", 0, 0, 0xEB, 0, 0],
+    [24, -1, "sc023", 0, 0, 0x1E27, 0, 0],
+    [24, -1, "sc017", 0, 0, 0xEF, 0, 0],
+    [24, -1, "sc018", 0, 0, 0xF6, 0, 0],
+    [24, -1, "sc014", 0, 0, 0x1E97, 0, 0],
+    [24, -1, "sc016", 0, 0, 0xFC, 0, 0],
+    [24, -1, "sc011", 0, 0, 0x1E85, 0, 0],
+    [24, -1, "sc02D", 0, 0, 0x1E8D, 0, 0],
+    [24, -1, "sc015", 0, 0, 0xFF, 0, 0],
+    [24, -1, "sc039", 0, 0, 0xA8, 0, 0],
 ]
+
+deadFallback := Map(20, 0x60, 21, 0xB4, 22, 0x2C6, 23, 0x2DC, 24, 0xA8)
+optionLayer := Map(
+    "sc002|0", 0xA1,
+    "sc002|1", 0x2044,
+    "sc003|0", 0x2122,
+    "sc003|1", 0x20AC,
+    "sc004|0", 0xA3,
+    "sc004|1", 0x2039,
+    "sc005|0", 0xA2,
+    "sc005|1", 0x203A,
+    "sc006|0", 0x221E,
+    "sc006|1", 0xFB01,
+    "sc007|0", 0xA7,
+    "sc007|1", 0xFB02,
+    "sc008|0", 0xB6,
+    "sc008|1", 0x2021,
+    "sc009|0", 0x2022,
+    "sc009|1", 0xB0,
+    "sc00A|0", 0xAA,
+    "sc00A|1", 0xB7,
+    "sc00B|0", 0xBA,
+    "sc00B|1", 0x201A,
+    "sc00C|0", 0x2013,
+    "sc00C|1", 0x2014,
+    "sc00D|0", 0x2260,
+    "sc00D|1", 0xB1,
+    "sc010|0", 0x153,
+    "sc010|1", 0x152,
+    "sc011|0", 0x2211,
+    "sc011|1", 0x201E,
+    "sc012|0", 0x15,
+    "sc012|1", 0xB4,
+    "sc013|0", 0xAE,
+    "sc013|1", 0x2030,
+    "sc014|0", 0x2020,
+    "sc014|1", 0x2C7,
+    "sc015|0", 0xA5,
+    "sc015|1", 0xC1,
+    "sc016|0", 0x18,
+    "sc016|1", 0xA8,
+    "sc017|0", 0x16,
+    "sc017|1", 0x2C6,
+    "sc018|0", 0xF8,
+    "sc018|1", 0xD8,
+    "sc019|0", 0x3C0,
+    "sc019|1", 0x220F,
+    "sc01A|0", 0x201C,
+    "sc01A|1", 0x201D,
+    "sc01B|0", 0x2018,
+    "sc01B|1", 0x2019,
+    "sc01E|0", 0xE5,
+    "sc01E|1", 0xC5,
+    "sc01F|0", 0xDF,
+    "sc01F|1", 0xCD,
+    "sc020|0", 0x2202,
+    "sc020|1", 0xCE,
+    "sc021|0", 0x192,
+    "sc021|1", 0xCF,
+    "sc022|0", 0xA9,
+    "sc022|1", 0x2DD,
+    "sc023|0", 0x2D9,
+    "sc023|1", 0xD3,
+    "sc024|0", 0x2206,
+    "sc024|1", 0xD4,
+    "sc025|0", 0x2DA,
+    "sc025|1", 0xF8FF,
+    "sc026|0", 0xAC,
+    "sc026|1", 0xD2,
+    "sc027|0", 0x2026,
+    "sc027|1", 0xDA,
+    "sc028|0", 0xE6,
+    "sc028|1", 0xC6,
+    "sc029|0", 0x14,
+    "sc02B|0", 0xAB,
+    "sc02B|1", 0xBB,
+    "sc02C|0", 0x3A9,
+    "sc02C|1", 0xB8,
+    "sc02D|0", 0x2248,
+    "sc02D|1", 0x2DB,
+    "sc02E|0", 0xE7,
+    "sc02E|1", 0xC7,
+    "sc02F|0", 0x221A,
+    "sc02F|1", 0x25CA,
+    "sc030|0", 0x222B,
+    "sc030|1", 0x131,
+    "sc031|0", 0x17,
+    "sc031|1", 0x2DC,
+    "sc032|0", 0xB5,
+    "sc032|1", 0xC2,
+    "sc033|0", 0x2264,
+    "sc033|1", 0xAF,
+    "sc034|0", 0x2265,
+    "sc034|1", 0x2D8,
+    "sc035|0", 0xF7,
+    "sc035|1", 0xBF
+)
 
 ; ── engine ────────────────────────────────────────────────────────────────────
 Enter(newMode) {
@@ -310,7 +523,22 @@ Press(sc) {
         }
         return
     }
-    Send("{Blind}{" sc "}")      ; no match: pass the key through, stay in mode
+    if deadFallback.Has(mode) {   ; dead key + key that doesn't compose: bare accent, then the key
+        SendText(Chr(deadFallback[mode]))
+        mode := 0, key1 := 0
+    }
+    Send("{Blind}{" sc "}")      ; no match: pass the key through
+}
+
+; macOS Option layer: Alt+key / Alt+Shift+key (US layout only, outside any mode)
+OptionKey(sc, shift) {
+    global mode, key1
+    e := optionLayer[sc "|" shift]
+    if (e < 0x100 && e >= 0x14 && deadFallback.Has(e)) {
+        mode := e, key1 := 0
+        return
+    }
+    SendText(Chr(e))
 }
 
 ; True when the active window's keyboard layout is English (US), 0x0409.
@@ -374,6 +602,7 @@ Cancel(*) {
 *sc024::Press("sc024")
 *sc025::Press("sc025")
 *sc026::Press("sc026")
+*sc027::Press("sc027")
 *sc028::Press("sc028")
 *sc029::Press("sc029")
 *sc02B::Press("sc02B")
@@ -387,4 +616,102 @@ Cancel(*) {
 *sc033::Press("sc033")
 *sc034::Press("sc034")
 *sc035::Press("sc035")
+*sc039::Press("sc039")
+#HotIf
+
+; ── macOS Option layer: Alt / Alt+Shift + key (US layout, not inside a mode) ──
+#HotIf UsLayout() && mode = 0
+!sc002::OptionKey("sc002", 0)
+!+sc002::OptionKey("sc002", 1)
+!sc003::OptionKey("sc003", 0)
+!+sc003::OptionKey("sc003", 1)
+!sc004::OptionKey("sc004", 0)
+!+sc004::OptionKey("sc004", 1)
+!sc005::OptionKey("sc005", 0)
+!+sc005::OptionKey("sc005", 1)
+!sc006::OptionKey("sc006", 0)
+!+sc006::OptionKey("sc006", 1)
+!sc007::OptionKey("sc007", 0)
+!+sc007::OptionKey("sc007", 1)
+!sc008::OptionKey("sc008", 0)
+!+sc008::OptionKey("sc008", 1)
+!sc009::OptionKey("sc009", 0)
+!+sc009::OptionKey("sc009", 1)
+!sc00A::OptionKey("sc00A", 0)
+!+sc00A::OptionKey("sc00A", 1)
+!sc00B::OptionKey("sc00B", 0)
+!+sc00B::OptionKey("sc00B", 1)
+!sc00C::OptionKey("sc00C", 0)
+!+sc00C::OptionKey("sc00C", 1)
+!sc00D::OptionKey("sc00D", 0)
+!+sc00D::OptionKey("sc00D", 1)
+!sc010::OptionKey("sc010", 0)
+!+sc010::OptionKey("sc010", 1)
+!sc011::OptionKey("sc011", 0)
+!+sc011::OptionKey("sc011", 1)
+!sc012::OptionKey("sc012", 0)
+!+sc012::OptionKey("sc012", 1)
+!sc013::OptionKey("sc013", 0)
+!+sc013::OptionKey("sc013", 1)
+!sc014::OptionKey("sc014", 0)
+!+sc014::OptionKey("sc014", 1)
+!sc015::OptionKey("sc015", 0)
+!+sc015::OptionKey("sc015", 1)
+!sc016::OptionKey("sc016", 0)
+!+sc016::OptionKey("sc016", 1)
+!sc017::OptionKey("sc017", 0)
+!+sc017::OptionKey("sc017", 1)
+!sc018::OptionKey("sc018", 0)
+!+sc018::OptionKey("sc018", 1)
+!sc019::OptionKey("sc019", 0)
+!+sc019::OptionKey("sc019", 1)
+!sc01A::OptionKey("sc01A", 0)
+!+sc01A::OptionKey("sc01A", 1)
+!sc01B::OptionKey("sc01B", 0)
+!+sc01B::OptionKey("sc01B", 1)
+!sc01E::OptionKey("sc01E", 0)
+!+sc01E::OptionKey("sc01E", 1)
+!sc01F::OptionKey("sc01F", 0)
+!+sc01F::OptionKey("sc01F", 1)
+!sc020::OptionKey("sc020", 0)
+!+sc020::OptionKey("sc020", 1)
+!sc021::OptionKey("sc021", 0)
+!+sc021::OptionKey("sc021", 1)
+!sc022::OptionKey("sc022", 0)
+!+sc022::OptionKey("sc022", 1)
+!sc023::OptionKey("sc023", 0)
+!+sc023::OptionKey("sc023", 1)
+!sc024::OptionKey("sc024", 0)
+!+sc024::OptionKey("sc024", 1)
+!sc025::OptionKey("sc025", 0)
+!+sc025::OptionKey("sc025", 1)
+!sc026::OptionKey("sc026", 0)
+!+sc026::OptionKey("sc026", 1)
+!sc027::OptionKey("sc027", 0)
+!+sc027::OptionKey("sc027", 1)
+!sc028::OptionKey("sc028", 0)
+!+sc028::OptionKey("sc028", 1)
+!sc029::OptionKey("sc029", 0)
+!sc02B::OptionKey("sc02B", 0)
+!+sc02B::OptionKey("sc02B", 1)
+!sc02C::OptionKey("sc02C", 0)
+!+sc02C::OptionKey("sc02C", 1)
+!sc02D::OptionKey("sc02D", 0)
+!+sc02D::OptionKey("sc02D", 1)
+!sc02E::OptionKey("sc02E", 0)
+!+sc02E::OptionKey("sc02E", 1)
+!sc02F::OptionKey("sc02F", 0)
+!+sc02F::OptionKey("sc02F", 1)
+!sc030::OptionKey("sc030", 0)
+!+sc030::OptionKey("sc030", 1)
+!sc031::OptionKey("sc031", 0)
+!+sc031::OptionKey("sc031", 1)
+!sc032::OptionKey("sc032", 0)
+!+sc032::OptionKey("sc032", 1)
+!sc033::OptionKey("sc033", 0)
+!+sc033::OptionKey("sc033", 1)
+!sc034::OptionKey("sc034", 0)
+!+sc034::OptionKey("sc034", 1)
+!sc035::OptionKey("sc035", 0)
+!+sc035::OptionKey("sc035", 1)
 #HotIf

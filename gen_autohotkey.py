@@ -17,6 +17,11 @@ rules := [
 FOOTER = r'''
 ]
 
+deadFallback := Map(%DEAD%)
+optionLayer := Map(
+%OPT%
+)
+
 ; ── engine ────────────────────────────────────────────────────────────────────
 Enter(newMode) {
     global mode, key1
@@ -39,7 +44,22 @@ Press(sc) {
         }
         return
     }
-    Send("{Blind}{" sc "}")      ; no match: pass the key through, stay in mode
+    if deadFallback.Has(mode) {   ; dead key + key that doesn't compose: bare accent, then the key
+        SendText(Chr(deadFallback[mode]))
+        mode := 0, key1 := 0
+    }
+    Send("{Blind}{" sc "}")      ; no match: pass the key through
+}
+
+; macOS Option layer: Alt+key / Alt+Shift+key (US layout only, outside any mode)
+OptionKey(sc, shift) {
+    global mode, key1
+    e := optionLayer[sc "|" shift]
+    if (e < 0x100 && e >= 0x14 && deadFallback.Has(e)) {
+        mode := e, key1 := 0
+        return
+    }
+    SendText(Chr(e))
 }
 
 ; True when the active window's keyboard layout is English (US), 0x0409.
@@ -65,13 +85,18 @@ def ahk_sc(key):
 
 def main():
     lines = []
-    for r in tables.rules():
+    for r in tables.rules() + tables.option_rules():
         out = tables.output_cp(*r["emit"]) if r["emit"] else 0
         lines.append('    [%d, %d, "%s", %d, %d, 0x%X, %d, %d],' % (
             r["mode"], -1 if r["key1"] is None else r["key1"], ahk_sc(r["key"]),
             "shift" in r["mand"], "option" in r["mand"], out,
             r["next_mode"], r["next_key1"] or 0))
-    text = HEADER + "\n".join(lines) + FOOTER
+    dead = ", ".join("%d, 0x%X" % (m, ord(b)) for m, b in sorted(tables.DEAD_FALLBACK.items()))
+    opt = []
+    for (key, shift), v in sorted(tables.OPTION_LAYER.items(), key=lambda kv: (tables.SCANCODES[kv[0][0]], kv[0][1])):
+        val = v if isinstance(v, int) else ord(v)
+        opt.append('    "%s|%d", 0x%X,' % (ahk_sc(key), shift, val))
+    text = HEADER + "\n".join(lines) + FOOTER.replace("%DEAD%", dead).replace("%OPT%", "\n".join(opt).rstrip(","))
     for key, mode in tables.ENTRY:
         text += "<^<!%s::Enter(%d)\n" % (ahk_sc(key), mode)
     text += "#HotIf UsLayout()\n"
@@ -84,6 +109,11 @@ def main():
             text += "*%s::Cancel()\n" % ahk_sc(key)
         else:
             text += '*%s::Press("%s")\n' % (ahk_sc(key), ahk_sc(key))
+    text += "#HotIf\n"
+    text += "\n; ── macOS Option layer: Alt / Alt+Shift + key (US layout, not inside a mode) ──\n"
+    text += "#HotIf UsLayout() && mode = 0\n"
+    for (key, shift) in sorted(tables.OPTION_LAYER, key=lambda ks: (tables.SCANCODES[ks[0]], ks[1])):
+        text += '!%s%s::OptionKey("%s", %d)\n' % ("+" if shift else "", ahk_sc(key), ahk_sc(key), shift)
     text += "#HotIf\n"
     print(text, end="")
 

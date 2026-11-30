@@ -279,19 +279,33 @@ class Engine:
     generated AutoHotkey script mirrors it."""
 
     def __init__(self):
-        self.rules = rules()
+        self.rules = rules() + option_rules()
         self.mode = 0
         self.key1 = 0
 
     def enter(self, key, mods):
-        """Chord pressed. Returns True if it started a mode."""
-        if not set(CHORD_MODS) <= set(mods):
-            return False
-        for k, m in ENTRY:
-            if k == key:
-                self.mode, self.key1 = m, 0
-                return True
-        return False
+        """A key was pressed outside any mode.
+
+        Returns (handled, text): handled is False if the key is not ours;
+        text is a string to type now (or None). After a handled call,
+        `self.mode != 0` means a mode (chord or dead key) is waiting for its next key.
+        """
+        held = set(mods)
+        if set(CHORD_MODS) <= held:
+            for k, m in ENTRY:
+                if k == key:
+                    self.mode, self.key1 = m, 0
+                    return True, None
+            return False, None
+        if "option" in held and "control" not in held:
+            entry = OPTION_LAYER.get((key, "shift" in held))
+            if entry is None:
+                return False, None
+            if isinstance(entry, int):
+                self.mode, self.key1 = entry, 0
+                return True, None
+            return True, entry
+        return False, None
 
     def cancel(self):
         self.mode = self.key1 = 0
@@ -311,6 +325,10 @@ class Engine:
                     return chr(output_cp(*r["emit"]))
                 self.mode, self.key1 = r["next_mode"], r["next_key1"] or 0
                 return None
+        if self.mode in DEAD_FALLBACK:   # dead key + non-composing key: bare accent
+            accent = DEAD_FALLBACK[self.mode]
+            self.cancel()
+            return accent
         return None
 
 
@@ -327,7 +345,62 @@ SCANCODES = {
     "open_bracket": 0x1A, "close_bracket": 0x1B,
     "a": 0x1E, "s": 0x1F, "d": 0x20, "f": 0x21, "g": 0x22,
     "h": 0x23, "j": 0x24, "k": 0x25, "l": 0x26,
-    "quote": 0x28, "grave_accent_and_tilde": 0x29, "backslash": 0x2B,
+    "semicolon": 0x27, "quote": 0x28, "grave_accent_and_tilde": 0x29, "backslash": 0x2B,
     "z": 0x2C, "x": 0x2D, "c": 0x2E, "v": 0x2F, "b": 0x30,
     "n": 0x31, "m": 0x32, "comma": 0x33, "period": 0x34, "slash": 0x35,
+    "spacebar": 0x39,
 }
+
+
+# ── macOS Option layer (US Mac keyboard) ──────────────────────────────────────
+# ⌥+key and ⌥⇧+key, so Alt/Alt-Shift on Windows/Linux type what Option does on
+# a Mac.  Dead keys (⌥` ⌥e ⌥i ⌥n ⌥u) wait for a letter, e.g. ⌥e then e → é.
+
+_OPT = {  # key: (⌥ char, ⌥⇧ char)
+    "1": "¡⁄", "2": "™€", "3": "£‹", "4": "¢›", "5": "∞ﬁ", "6": "§ﬂ",
+    "7": "¶‡", "8": "•°", "9": "ª·", "0": "º‚", "hyphen": "–—", "equal_sign": "≠±",
+    "q": "œŒ", "w": "∑„", "r": "®‰", "t": "†ˇ", "y": "¥Á", "o": "øØ", "p": "π∏",
+    "open_bracket": "“”", "close_bracket": "‘’", "backslash": "«»",
+    "a": "åÅ", "s": "ßÍ", "d": "∂Î", "f": "ƒÏ", "g": "©˝", "h": "˙Ó",
+    "j": "∆Ô", "k": "K", "l": "¬Ò", "semicolon": "…Ú", "quote": "æÆ",
+    "z": "Ω¸", "x": "≈˛", "c": "çÇ", "v": "√◊", "b": "∫ı", "m": "µÂ",
+    "comma": "≤¯", "period": "≥˘", "slash": "÷¿",
+}
+_OPT["k"] = "˚" + chr(0xF8FF)   # ⌥k ˚   ⌥⇧k = Apple logo (private use)
+
+# dead keys: name → (mode, key, combining mark, bare accent when no composition)
+DEAD_KEYS = {
+    "grave":      (20, "grave_accent_and_tilde", "\u0300", "`"),
+    "acute":      (21, "e", "\u0301", "\u00b4"),
+    "circumflex": (22, "i", "\u0302", "\u02c6"),
+    "tilde":      (23, "n", "\u0303", "\u02dc"),
+    "umlaut":     (24, "u", "\u0308", "\u00a8"),
+}
+# ⌥⇧ on those keys gives the bare accent directly
+_SHIFT_DEAD = {"e": "\u00b4", "i": "\u02c6", "n": "\u02dc", "u": "\u00a8"}
+
+OPTION_LAYER = {}   # (key, shift) → str to type, or int = dead-key mode to enter
+for _k, _chars in _OPT.items():
+    OPTION_LAYER[(_k, False)] = _chars[0]
+    OPTION_LAYER[(_k, True)] = _chars[1]
+for _name, (_mode, _k, _mark, _bare) in DEAD_KEYS.items():
+    OPTION_LAYER[(_k, False)] = _mode
+    if _k in _SHIFT_DEAD:
+        OPTION_LAYER[(_k, True)] = _SHIFT_DEAD[_k]
+DEAD_FALLBACK = {m: bare for (m, _k, _mark, bare) in DEAD_KEYS.values()}
+
+
+def option_rules():
+    """Second-key rules for the dead keys: accent + letter → composed char."""
+    import unicodedata
+    out = []
+    for _name, (mode, _k, mark, bare) in DEAD_KEYS.items():
+        for upper in (True, False):               # shift (more specific) rules first
+            for c in LETTERS:
+                base = c.upper() if upper else c
+                composed = unicodedata.normalize("NFC", base + mark)
+                if len(composed) == 1:
+                    out.append(_out(mode, None, c, ["shift"] if upper else [],
+                                    ("direct", ord(composed))))
+        out.append(_out(mode, None, "spacebar", [], ("direct", ord(bare))))
+    return out
