@@ -55,8 +55,7 @@ Cancel(*) {
 }
 
 ; ── entry chords: Ctrl+left Alt, or Ctrl+right Alt (= AltGr).  Caps-as-Ctrl counts. ──
-; Only active while the US keyboard layout is selected.
-#HotIf UsLayout()
+; Left Alt works on every layout; the Right Alt / AltGr chord only on the US layout.
 '''
 
 
@@ -75,6 +74,8 @@ def main():
     text = HEADER + "\n".join(lines) + FOOTER
     for key, mode in tables.ENTRY:
         text += "<^<!%s::Enter(%d)\n" % (ahk_sc(key), mode)
+    text += "#HotIf UsLayout()\n"
+    for key, mode in tables.ENTRY:
         text += "<^>!%s::Enter(%d)\n" % (ahk_sc(key), mode)   # AltGr
     text += "\n#HotIf\n; ── keys while a mode is active ───────────────────────────────────────────────\n"
     text += "#HotIf mode != 0\n"

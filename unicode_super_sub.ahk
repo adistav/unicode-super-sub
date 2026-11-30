@@ -326,15 +326,15 @@ Cancel(*) {
 }
 
 ; ── entry chords: Ctrl+left Alt, or Ctrl+right Alt (= AltGr).  Caps-as-Ctrl counts. ──
-; Only active while the US keyboard layout is selected.
-#HotIf UsLayout()
+; Left Alt works on every layout; the Right Alt / AltGr chord only on the US layout.
 <^<!sc00D::Enter(1)
-<^>!sc00D::Enter(1)
 <^<!sc00C::Enter(2)
-<^>!sc00C::Enter(2)
 <^<!sc02B::Enter(3)
-<^>!sc02B::Enter(3)
 <^<!sc035::Enter(10)
+#HotIf UsLayout()
+<^>!sc00D::Enter(1)
+<^>!sc00C::Enter(2)
+<^>!sc02B::Enter(3)
 <^>!sc035::Enter(10)
 
 #HotIf
