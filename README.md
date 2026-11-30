@@ -10,7 +10,7 @@ Keyboard chords for Unicode superscript and subscript characters, with the **sam
 
 All three are driven from `tables.py`.
 
-**macOS Option layer on Windows and Linux:** Alt+key and Alt+Shift+key type what Option does on a US Mac keyboard (⌥⇧8 → `°`, ⌥= → `≠`, ⌥p → `π`, ⌥⇧2 → `€`, …), including the dead keys ⌥` ⌥e ⌥i ⌥n ⌥u (⌥e then e → `é`; then Space gives the bare accent). On Windows this only applies on the US layout, and it takes over Alt+key shortcuts in apps (e.g. Alt+F for the File menu is replaced by `ƒ`). Mac needs nothing; macOS does this natively. Keys are matched by physical position, so the active layout doesn't matter. Caps-as-Ctrl works everywhere.
+**macOS Option layer on Windows and Linux:** on Windows, **Right** Alt+key and Right Alt+Shift+key type (on Linux, either Alt) what Option does on a US Mac keyboard (⌥⇧8 → `°`, ⌥= → `≠`, ⌥p → `π`, ⌥⇧2 → `€`, …), including the dead keys ⌥` ⌥e ⌥i ⌥n ⌥u (⌥e then e → `é`; then Space gives the bare accent). On Windows this is Right Alt only and only on the plain US layout, so Left Alt shortcuts (Alt+F menus etc.) are untouched. On Linux it currently takes over both Alt keys. Mac needs nothing; macOS does this natively. Keys are matched by physical position, so the active layout doesn't matter. Caps-as-Ctrl works everywhere.
 
 ## How it works
 
@@ -75,7 +75,7 @@ Then remove and re-add the rule in Karabiner-Elements for the change to take eff
 
 1. Install [AutoHotkey v2](https://www.autohotkey.com/).
 2. Copy `unicode_super_sub.ahk` to Windows (or clone the repo) and double-click it. Put a shortcut in `shell:startup` to run it at login.
-3. Entry chord: Ctrl + **left** Alt works on every layout. Ctrl + **right** Alt (AltGr) works **only on the English (US) layout** (including US-International), so on Hebrew, UK, etc. AltGr keeps typing its normal characters. Caps-as-Ctrl counts as Ctrl.
+3. Entry chord: Ctrl + **left** Alt works on every layout. Ctrl + **right** Alt (AltGr) works **only on the plain US layout** (not US-International), so on Hebrew, UK, etc. AltGr keeps typing its normal characters. Caps-as-Ctrl counts as Ctrl.
 
 Regenerate after editing `tables.py` with `make ahk`. Note: the AutoHotkey script has not been run on a real Windows machine yet; its rule table is checked against the Python engine.
 

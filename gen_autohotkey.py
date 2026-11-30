@@ -62,10 +62,11 @@ OptionKey(sc, shift) {
     SendText(Chr(e))
 }
 
-; True when the active window's keyboard layout is English (US), 0x0409.
+; True when the active window uses the plain US layout (0x04090409), not US-International
+; (which has its own AltGr characters).
 UsLayout() {
     tid := DllCall("GetWindowThreadProcessId", "Ptr", WinExist("A"), "Ptr", 0, "UInt")
-    return (DllCall("GetKeyboardLayout", "UInt", tid, "Ptr") & 0xFFFF) = 0x0409
+    return (DllCall("GetKeyboardLayout", "UInt", tid, "Ptr") & 0xFFFFFFFF) = 0x04090409
 }
 
 Cancel(*) {
@@ -110,10 +111,11 @@ def main():
         else:
             text += '*%s::Press("%s")\n' % (ahk_sc(key), ahk_sc(key))
     text += "#HotIf\n"
-    text += "\n; ── macOS Option layer: Alt / Alt+Shift + key (US layout, not inside a mode) ──\n"
+    text += "\n; ── macOS Option layer: RIGHT Alt / Right Alt+Shift + key (US layout, not inside a mode) ──
+; Left Alt is left alone so your Alt shortcuts keep working.\n"
     text += "#HotIf UsLayout() && mode = 0\n"
     for (key, shift) in sorted(tables.OPTION_LAYER, key=lambda ks: (tables.SCANCODES[ks[0]], ks[1])):
-        text += '!%s%s::OptionKey("%s", %d)\n' % ("+" if shift else "", ahk_sc(key), ahk_sc(key), shift)
+        text += '>!%s%s::OptionKey("%s", %d)\n' % ("+" if shift else "", ahk_sc(key), ahk_sc(key), shift)
     text += "#HotIf\n"
     print(text, end="")
 
