@@ -111,8 +111,8 @@ def main():
         else:
             text += '*%s::Press("%s")\n' % (ahk_sc(key), ahk_sc(key))
     text += "#HotIf\n"
-    text += "\n; ── macOS Option layer: RIGHT Alt / Right Alt+Shift + key (US layout, not inside a mode) ──
-; Left Alt is left alone so your Alt shortcuts keep working.\n"
+    text += "\n; ── macOS Option layer: RIGHT Alt / Right Alt+Shift + key (US layout, not inside a mode) ──\n"
+    text += "; Left Alt is left alone so your Alt shortcuts keep working.\n"
     text += "#HotIf UsLayout() && mode = 0\n"
     for (key, shift) in sorted(tables.OPTION_LAYER, key=lambda ks: (tables.SCANCODES[ks[0]], ks[1])):
         text += '>!%s%s::OptionKey("%s", %d)\n' % ("+" if shift else "", ahk_sc(key), ahk_sc(key), shift)
