@@ -88,3 +88,24 @@ python3 unicode_super_sub_x11.py &      # or just start it now
 ```
 
 Check your session with `echo $XDG_SESSION_TYPE` (must be `x11`; Wayland is not supported). Tested under Xvfb.
+
+## Linux without a daemon: Compose key (X11 and Wayland)
+
+The four symbol modes also exist as Compose sequences, so nothing has to run. Tap the Compose key, release it, then type the rest in sequence (the keys are the same as the chords):
+
+| Sequence | Result |
+|---|---|
+| Compose `=` `2` | `²` (superscript) |
+| Compose `-` `2` | `₂` (subscript); Greek subscripts: Compose `-` Compose `s` → `ᵦ` |
+| Compose `\` `l` | `→` |
+| Compose `/` `e` `u` | `€`; also fractions (`/` `3` `4` → `¾`), negation (`/` `!` `<`), or-equal (`/` `=` `-`) |
+
+1. `make xcompose-install` (adds an `include` to `~/.XCompose`, never overwrites yours).
+2. Choose a Compose key; none is set by default. For example Menu:
+   - GNOME: `gsettings set org.gnome.desktop.input-sources xkb-options "['compose:menu']"` (this replaces your existing xkb options; add to the list if you have some), or Settings → Keyboard → Compose Key.
+   - KDE: System Settings → Keyboard → Advanced → Position of Compose key.
+   - Anywhere on X11: `setxkbmap -option compose:menu`.
+   - sway: `xkb_options compose:menu`.
+3. Restart apps (or log out and in) so they re-read `~/.XCompose`.
+
+Our sequences override a few of the built-in Compose ones (e.g. Compose `=` `e`). The Option layer (Right Alt characters) and the Ctrl+Alt chord itself still need the X11 daemon; Compose can't do held chords.
