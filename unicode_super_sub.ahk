@@ -313,6 +313,12 @@ Press(sc) {
     Send("{Blind}{" sc "}")      ; no match: pass the key through, stay in mode
 }
 
+; True when the active window's keyboard layout is English (US), 0x0409.
+UsLayout() {
+    tid := DllCall("GetWindowThreadProcessId", "Ptr", WinExist("A"), "Ptr", 0, "UInt")
+    return (DllCall("GetKeyboardLayout", "UInt", tid, "Ptr") & 0xFFFF) = 0x0409
+}
+
 Cancel(*) {
     global mode, key1
     mode := 0, key1 := 0
@@ -320,6 +326,8 @@ Cancel(*) {
 }
 
 ; ── entry chords: Ctrl+left Alt, or Ctrl+right Alt (= AltGr).  Caps-as-Ctrl counts. ──
+; Only active while the US keyboard layout is selected.
+#HotIf UsLayout()
 <^<!sc00D::Enter(1)
 <^>!sc00D::Enter(1)
 <^<!sc00C::Enter(2)
@@ -329,6 +337,7 @@ Cancel(*) {
 <^<!sc035::Enter(10)
 <^>!sc035::Enter(10)
 
+#HotIf
 ; ── keys while a mode is active ───────────────────────────────────────────────
 #HotIf mode != 0
 *sc001::Cancel()

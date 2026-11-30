@@ -42,6 +42,12 @@ Press(sc) {
     Send("{Blind}{" sc "}")      ; no match: pass the key through, stay in mode
 }
 
+; True when the active window's keyboard layout is English (US), 0x0409.
+UsLayout() {
+    tid := DllCall("GetWindowThreadProcessId", "Ptr", WinExist("A"), "Ptr", 0, "UInt")
+    return (DllCall("GetKeyboardLayout", "UInt", tid, "Ptr") & 0xFFFF) = 0x0409
+}
+
 Cancel(*) {
     global mode, key1
     mode := 0, key1 := 0
@@ -49,6 +55,8 @@ Cancel(*) {
 }
 
 ; ── entry chords: Ctrl+left Alt, or Ctrl+right Alt (= AltGr).  Caps-as-Ctrl counts. ──
+; Only active while the US keyboard layout is selected.
+#HotIf UsLayout()
 '''
 
 
@@ -68,7 +76,7 @@ def main():
     for key, mode in tables.ENTRY:
         text += "<^<!%s::Enter(%d)\n" % (ahk_sc(key), mode)
         text += "<^>!%s::Enter(%d)\n" % (ahk_sc(key), mode)   # AltGr
-    text += "\n; ── keys while a mode is active ───────────────────────────────────────────────\n"
+    text += "\n#HotIf\n; ── keys while a mode is active ───────────────────────────────────────────────\n"
     text += "#HotIf mode != 0\n"
     for key in sorted(tables.SCANCODES, key=tables.SCANCODES.get):
         if key == "escape":

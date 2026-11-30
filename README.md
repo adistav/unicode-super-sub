@@ -73,7 +73,8 @@ Then remove and re-add the rule in Karabiner-Elements for the change to take eff
 
 1. Install [AutoHotkey v2](https://www.autohotkey.com/).
 2. Copy `unicode_super_sub.ahk` to Windows (or clone the repo) and double-click it. Put a shortcut in `shell:startup` to run it at login.
-3. The entry chord is Ctrl + Alt with either Alt key. Right Alt on layouts with AltGr (Windows sends it as Left-Ctrl + Right-Alt) works too, so AltGr + `=` `-` `\` `/` starts a mode. The script takes these keys over, so AltGr+those keys no longer type their normal layout characters.
+3. **Only active on the English (US) keyboard layout** (including US-International); on any other layout (Hebrew, UK, …) the chords do nothing and your keys behave normally. A mode already started finishes normally if you switch layouts mid-chord.
+4. The entry chord is Ctrl + Alt with either Alt key. Right Alt on layouts with AltGr (Windows sends it as Left-Ctrl + Right-Alt) works too, so AltGr + `=` `-` `\` `/` starts a mode. The script takes these keys over, so AltGr+those keys no longer type their normal layout characters.
 
 Regenerate after editing `tables.py` with `make ahk`. Note: the AutoHotkey script has not been run on a real Windows machine yet; its rule table is checked against the Python engine.
 
