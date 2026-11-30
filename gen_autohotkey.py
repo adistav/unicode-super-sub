@@ -48,7 +48,7 @@ Cancel(*) {
     Send("{Blind}{Esc}")
 }
 
-; ── entry chords (left Ctrl + left Alt; Caps-as-Ctrl counts) ──────────────────
+; ── entry chords: Ctrl+left Alt, or Ctrl+right Alt (= AltGr).  Caps-as-Ctrl counts. ──
 '''
 
 
@@ -67,6 +67,7 @@ def main():
     text = HEADER + "\n".join(lines) + FOOTER
     for key, mode in tables.ENTRY:
         text += "<^<!%s::Enter(%d)\n" % (ahk_sc(key), mode)
+        text += "<^>!%s::Enter(%d)\n" % (ahk_sc(key), mode)   # AltGr
     text += "\n; ── keys while a mode is active ───────────────────────────────────────────────\n"
     text += "#HotIf mode != 0\n"
     for key in sorted(tables.SCANCODES, key=tables.SCANCODES.get):

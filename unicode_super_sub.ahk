@@ -319,11 +319,15 @@ Cancel(*) {
     Send("{Blind}{Esc}")
 }
 
-; ── entry chords (left Ctrl + left Alt; Caps-as-Ctrl counts) ──────────────────
+; ── entry chords: Ctrl+left Alt, or Ctrl+right Alt (= AltGr).  Caps-as-Ctrl counts. ──
 <^<!sc00D::Enter(1)
+<^>!sc00D::Enter(1)
 <^<!sc00C::Enter(2)
+<^>!sc00C::Enter(2)
 <^<!sc02B::Enter(3)
+<^>!sc02B::Enter(3)
 <^<!sc035::Enter(10)
+<^>!sc035::Enter(10)
 
 ; ── keys while a mode is active ───────────────────────────────────────────────
 #HotIf mode != 0
