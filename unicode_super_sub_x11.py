@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """X11 daemon for the Unicode super/subscript chords (Linux counterpart of the
 Karabiner rules).  Same keystrokes: Alt+Ctrl+= / - / \\ / /, then the next key,
-plus the macOS Option layer (Alt+key, Alt+Shift+key, dead keys).
+plus the macOS Option layer (Right Alt+key, Right Alt+Shift+key, dead keys).
 
 Needs: python3-xlib.  Wayland is not supported (use an X11 session).
 Keys are matched by physical position (evdev keycode = scancode + 8), so the
@@ -10,7 +10,7 @@ active keyboard layout does not matter.
 import os
 import time
 
-from Xlib import X, display
+from Xlib import X, XK, display
 from Xlib.ext import xtest
 
 import tables
@@ -56,6 +56,10 @@ def wait_modifiers_released(d, timeout=1.0):
         time.sleep(0.01)
 
 
+def key_down(d, keycode):
+    return bool(d.query_keymap()[keycode // 8] & (1 << (keycode % 8)))
+
+
 def type_text(d, text):
     """Type text by temporarily binding each character to a spare keycode."""
     d.ungrab_keyboard(X.CurrentTime)   # end the key-press grab so our fake keys reach the app
@@ -78,14 +82,18 @@ def type_text(d, text):
 def main():
     d = display.Display()
     root = d.screen().root
-    grabs = [(key, CHORD_MASK) for key, _mode in tables.ENTRY]
-    # macOS Option layer: Alt+key and Alt+Shift+key
-    grabs += [(key, X.Mod1Mask | (X.ShiftMask if shift else 0))
-              for (key, shift) in tables.OPTION_LAYER]
-    for key, mask in grabs:
+    for key, _mode in tables.ENTRY:
         for extra in IGNORED:
-            root.grab_key(NAME_TO_KEYCODE[key], mask | extra, True,
+            root.grab_key(NAME_TO_KEYCODE[key], CHORD_MASK | extra, True,
                           X.GrabModeAsync, X.GrabModeAsync)
+    # macOS Option layer: Right Alt+key / Right Alt+Shift+key.  X11 can't tell the two
+    # Alt keys apart in the modifier state, so these grabs freeze the keyboard (sync
+    # mode); we then check whether Right Alt is down and replay the key if it isn't.
+    for (key, shift) in tables.OPTION_LAYER:
+        for extra in IGNORED:
+            root.grab_key(NAME_TO_KEYCODE[key], X.Mod1Mask | (X.ShiftMask if shift else 0) | extra,
+                          True, X.GrabModeAsync, X.GrabModeSync)
+    alt_r = d.keysym_to_keycode(XK.XK_Alt_R)
     d.sync()
     engine = tables.Engine()
     grabbed = False
@@ -98,6 +106,12 @@ def main():
             print("press", ev.detail, key, hex(ev.state), flush=True)
         mods = mods_from_state(ev.state)
         if not grabbed:
+            if ev.state & X.Mod1Mask and not ev.state & X.ControlMask:   # Option-layer grab
+                if not key_down(d, alt_r):       # Left Alt: not ours, hand it to the app
+                    d.allow_events(X.ReplayKeyboard, ev.time)
+                    d.flush()
+                    continue
+                d.allow_events(X.AsyncKeyboard, ev.time)
             handled, text = engine.enter(key, mods) if key else (False, None)
             if text:
                 type_text(d, text)
