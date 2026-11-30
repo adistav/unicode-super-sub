@@ -1,6 +1,14 @@
 # unicode-super-sub
 
-Mac keyboard chords for Unicode superscript and subscript characters, via [Karabiner-Elements](https://karabiner-elements.pqrs.org/).
+Keyboard chords for Unicode superscript and subscript characters, with the **same keystrokes on Mac, Windows and Linux**.
+
+| OS | Backend | Chord |
+|----|---------|-------|
+| macOS | [Karabiner-Elements](https://karabiner-elements.pqrs.org/) + `type-unicode` | ⌥⌃ + key |
+| Windows | AutoHotkey v2 (`unicode_super_sub.ahk`) | Alt+Ctrl + key (same physical keys) |
+| Linux (X11) | `unicode_super_sub_x11.py` (python-xlib + xdotool) | Alt+Ctrl + key |
+
+All three are driven from `tables.py`. Keys are matched by physical position, so the active layout doesn't matter. Caps-as-Ctrl works everywhere.
 
 ## How it works
 
@@ -22,7 +30,10 @@ Mac keyboard chords for Unicode superscript and subscript characters, via [Karab
 
 | File | Purpose |
 |------|---------|
-| `type-unicode.swift` | Swift source for the helper binary |
+| `tables.py` | **Single source of truth**: character tables, rules, engine |
+| `type-unicode.swift` | Swift source for the Mac helper binary |
+| `gen_autohotkey.py` | Generates `unicode_super_sub.ahk` (Windows) |
+| `unicode_super_sub_x11.py` | Linux/X11 daemon |
 | `gen_karabiner.py` | Generates `superscript_subscript.json` |
 | `superscript_subscript.json` | Karabiner complex modification (generated) |
 | `Makefile` | Build, install, symlink management |
@@ -57,3 +68,21 @@ After editing `gen_karabiner.py`:
 make karabiner
 ```
 Then remove and re-add the rule in Karabiner-Elements for the change to take effect.
+
+## Windows
+
+1. Install [AutoHotkey v2](https://www.autohotkey.com/).
+2. Copy `unicode_super_sub.ahk` to Windows (or clone the repo) and double-click it. Put a shortcut in `shell:startup` to run it at login.
+3. The entry chords are bound to **left** Ctrl + **left** Alt, which avoids Windows' AltGr (Right-Alt = Ctrl+Alt) behaviour.
+
+Regenerate after editing `tables.py` with `make ahk`. Note: the AutoHotkey script has not been run on a real Windows machine yet; its rule table is checked against the Python engine.
+
+## Linux (X11 only)
+
+```
+sudo apt install xdotool python3-xlib   # or your distro's equivalents
+make linux-install                      # autostart entry
+python3 unicode_super_sub_x11.py &      # or just start it now
+```
+
+Check your session with `echo $XDG_SESSION_TYPE` (must be `x11`; Wayland is not supported). Tested under Xvfb.
